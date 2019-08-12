@@ -488,7 +488,8 @@ if err := konfig.LoadWatch(); err != nil {
 }
 ```
 
-Alternatively, `BindStructStrict` can be used to bind config strictly to the struct. Usage:
+Alternatively, `BindStructStrict` can be used to strictly bind config.
+Usage:
 ```
 type DBConfig struct {
 	Username string
