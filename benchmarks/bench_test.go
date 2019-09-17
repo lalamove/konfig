@@ -3,9 +3,9 @@ package benchmarks
 import (
 	"testing"
 
+	config "github.com/micro/go-micro/config"
+	"github.com/micro/go-micro/config/source/memory"
 	"github.com/lalamove/konfig"
-	config "github.com/micro/go-config"
-	"github.com/micro/go-config/source/memory"
 	"github.com/spf13/viper"
 )
 
