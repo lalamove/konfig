@@ -3,9 +3,9 @@ package benchmarks
 import (
 	"testing"
 
+	"github.com/lalamove/konfig"
 	config "github.com/micro/go-micro/config"
 	"github.com/micro/go-micro/config/source/memory"
-	"github.com/lalamove/konfig"
 	"github.com/spf13/viper"
 )
 
@@ -60,7 +60,7 @@ var data = []byte(`{
 
 func newGoConfig() config.Config {
 	memorySource := memory.NewSource(
-		memory.WithData(data),
+		memory.WithJSON(data),
 	)
 	// Create new config
 	conf := config.NewConfig()
