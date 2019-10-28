@@ -196,7 +196,9 @@ var (
 
 // Init initiates the global config store with the given Config cfg
 func Init(cfg *Config) {
-	c = newStore(cfg)
+	once.Do(func() {
+		c = newStore(cfg)
+	})
 }
 
 // New returns a new Store with the given config
@@ -362,9 +364,10 @@ func (c *S) RunHooks() error {
 
 // Instance returns the singleton global config store
 func Instance() Store {
-	if c == nil {
+	once.Do(func() {
 		c = newStore(DefaultConfig())
-	}
+	})
+
 	return c
 }
 
@@ -385,9 +388,10 @@ func (c *S) stop() {
 }
 
 func instance() *S {
-	if c == nil {
+	once.Do(func() {
 		c = newStore(DefaultConfig())
-	}
+	})
+
 	return c
 }
 
