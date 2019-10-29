@@ -404,9 +404,13 @@ func instance() *S {
 }
 
 func reset() {
-	var cc = instance()
-	if cc != nil {
+	lock.Lock()
+	defer lock.Unlock()
+
+	if c != nil {
 		c = newStore(c.cfg)
+	} else {
+		c = newStore(DefaultConfig())
 	}
 }
 
