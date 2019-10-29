@@ -192,13 +192,13 @@ type S struct {
 var (
 	c    *S
 	once sync.Once
-	lock sync.Mutex
+	mu sync.Mutex
 )
 
 // Init initiates the global config store with the given Config cfg
 func Init(cfg *Config) {
-	lock.Lock()
-	defer lock.Unlock()
+	mu.Lock()
+	defer mu.Unlock()
 
 	c = newStore(cfg)
 }
@@ -366,8 +366,8 @@ func (c *S) RunHooks() error {
 
 // Instance returns the singleton global config store
 func Instance() Store {
-	lock.Lock()
-	defer lock.Unlock()
+	mu.Lock()
+	defer mu.Unlock()
 
 	if c == nil {
 		c = newStore(DefaultConfig())
@@ -393,8 +393,8 @@ func (c *S) stop() {
 }
 
 func instance() *S {
-	lock.Lock()
-	defer lock.Unlock()
+	mu.Lock()
+	defer mu.Unlock()
 
 	if c == nil {
 		c = newStore(DefaultConfig())
@@ -404,8 +404,8 @@ func instance() *S {
 }
 
 func reset() {
-	lock.Lock()
-	defer lock.Unlock()
+	mu.Lock()
+	defer mu.Unlock()
 
 	if c != nil {
 		c = newStore(c.cfg)
