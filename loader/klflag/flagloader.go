@@ -16,7 +16,7 @@ const defaultName = "flag"
 type Config struct {
 	// Name is the name of the loader
 	Name string
-	// StopOnFailure tells whether a failure to load configs should closed the config and all registered closers
+	// StopOnFailure tells whether a failure to load configs should close the config and all registered closers
 	StopOnFailure bool
 	// FlagSet is the flag set from which to load flags in config
 	// default value is flag.CommandLine

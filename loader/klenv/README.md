@@ -45,6 +45,6 @@ envLoader := klenv.New(&klenv.Config{
 
 ...
 
-fmt.Printf("%+v\n", store.Get("VAR1")) // Output: []string{"value1","value2}
+fmt.Printf("%+v\n", store.Get("VAR1")) // Output: []string{"value1","value2"}
 fmt.Printf("%+v\n", store.Get("VAR2")) // Output: value
 ```

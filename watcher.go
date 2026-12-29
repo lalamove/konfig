@@ -4,7 +4,7 @@ package konfig
 // Config watcher trigger loaders. A file watcher or a simple
 // Timer can be valid watchers.
 type Watcher interface {
-	// Start starts the watcher, it must no be blocking.
+	// Start starts the watcher, it must not be blocking.
 	Start() error
 	// Done indicate whether the watcher is done or not
 	Done() <-chan struct{}

@@ -38,7 +38,7 @@ type File struct {
 type Config struct {
 	// Name is the name of the loader
 	Name string
-	// StopOnFailure tells whether a failure to load configs should closed the config and all registered closers
+	// StopOnFailure tells whether a failure to load configs should close the config and all registered closers
 	StopOnFailure bool
 	// Files is the path to the files to load
 	Files []File
@@ -50,14 +50,14 @@ type Config struct {
 	Debug bool
 	// Logger is the logger used to print messages
 	Logger nlogger.Provider
-	// Watch sets whether the fileloader should also watch be a konfig.Watcher
+	// Watch sets whether the fileloader should also be a konfig.Watcher
 	Watch bool
 	// Rate is the kwfile polling rate
 	// Default is 10 seconds
 	Rate time.Duration
 }
 
-// Loader is the structure representring a file loader.
+// Loader is the structure representing a file loader.
 // A file loader loads data from a file and stores it in the konfig.Store.
 type Loader struct {
 	*kwfile.FileWatcher
@@ -65,7 +65,7 @@ type Loader struct {
 	fs  nfs.FileSystem
 }
 
-// New creates a new Loader fromt the Config cfg.
+// New creates a new Loader from the Config cfg.
 func New(cfg *Config) *Loader {
 	if cfg.Files == nil || len(cfg.Files) == 0 {
 		panic(ErrNoFiles)

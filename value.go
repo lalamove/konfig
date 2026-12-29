@@ -88,7 +88,7 @@ func (c *S) Bind(v interface{}) {
 	c.v = val
 }
 
-// BindStructStrict binds a value (must a struct) to the config store and adds the exposed fields as strick keys.
+// BindStructStrict binds a value (must be a struct) to the config store and adds the exposed fields as strict keys.
 func (c *S) BindStructStrict(v interface{}) {
 	var t = reflect.TypeOf(v)
 	var k = t.Kind()

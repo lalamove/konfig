@@ -14,7 +14,7 @@ const (
 	metricsFailureLabel = "failure"
 )
 
-// LoaderMetrics is the structure holding the promtheus metrics objects
+// LoaderMetrics is the structure holding the prometheus metrics objects
 type loaderMetrics struct {
 	configReloadSuccess  prometheus.Counter
 	configReloadFailure  prometheus.Counter

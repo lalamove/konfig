@@ -20,7 +20,7 @@
 //  }
 //
 //  func main() {
-//  	// load from json file with a file wacher
+//  	// load from json file with a file watcher
 //  	konfig.RegisterLoaderWatcher(
 //  		klfile.New(&klfile.Config{
 //  			Files: configFiles,

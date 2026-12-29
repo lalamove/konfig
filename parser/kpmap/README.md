@@ -1,5 +1,5 @@
 # Map Parser
-kpmap package provides a function `PopFlatten` for populating a konfig.Store by flatteing a map[string]interface{}, which is used by json/toml/yaml parser.
+kpmap package provides a function `PopFlatten` for populating a konfig.Store by flattening a map[string]interface{}, which is used by json/toml/yaml parser.
 
 # Usage
 ```

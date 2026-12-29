@@ -32,7 +32,7 @@ var (
 
 const defaultName = "vault"
 
-// LogicalClient is a interface for the vault logical client
+// LogicalClient is an interface for the vault logical client
 type LogicalClient interface {
 	Read(key string) (*vault.Secret, error)
 	Write(key string, data map[string]interface{}) (*vault.Secret, error)
@@ -53,7 +53,7 @@ type Secret struct {
 type Config struct {
 	// Name is the name of the loader
 	Name string
-	// StopOnFailure tells whether a failure to load configs should closed the config and all registered closers
+	// StopOnFailure tells whether a failure to load configs should close the config and all registered closers
 	StopOnFailure bool
 	// Secrets is the list of secrets to load
 	Secrets []Secret
@@ -73,7 +73,7 @@ type Config struct {
 	// the Loader should ask vault for new credentials. Default value is 75.
 	// Example: ttl = 1h, ttl * 75 / 100 = 45m, the loader will refresh key after 45m
 	TTLRatio int
-	// Renew sets whether the vault loader should renew it self
+	// Renew sets whether the vault loader should renew itself
 	Renew bool
 }
 
@@ -143,7 +143,7 @@ func (vl *Loader) RetryDelay() time.Duration {
 
 // Load implements konfig.Loader interface.
 // It fetches a token from the auth provider and sets the token in the vault client.
-// Then it loads the secret and assigns it values to the konfig.Store.
+// Then it loads the secret and assigns its values to the konfig.Store.
 func (vl *Loader) Load(cs konfig.Values) error {
 	if vl.cfg.Debug {
 		vl.cfg.Logger.Get().Debug(
@@ -151,7 +151,7 @@ func (vl *Loader) Load(cs konfig.Values) error {
 		)
 	}
 	// everytime we load we get a new token
-	// maybe we could improve implementation to use a shorter ticker and check if config if different, if yes, reload it
+	// maybe we could improve implementation to use a shorter ticker and check if config is different, if yes, reload it
 	var token, ttl, err = vl.cfg.AuthProvider.Token()
 	if err != nil {
 		vl.cfg.Logger.Get().Error(err.Error())

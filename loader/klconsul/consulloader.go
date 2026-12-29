@@ -24,7 +24,7 @@ const (
 	defaultName = "consul"
 )
 
-// Key is an Consul Key to load
+// Key is a Consul Key to load
 type Key struct {
 	// Key is the consul key
 	Key string

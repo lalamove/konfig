@@ -43,7 +43,7 @@ type Source struct {
 type Config struct {
 	// Name is the name of the loader
 	Name string
-	// StopOnFailure tells whether a failure to load configs should closed the config and all registered closers
+	// StopOnFailure tells whether a failure to load configs should close the config and all registered closers
 	StopOnFailure bool
 	// Sources is a list of remote sources
 	Sources []Source
@@ -53,9 +53,9 @@ type Config struct {
 	MaxRetry int
 	// RetryDelay is the delay between each retry
 	RetryDelay time.Duration
-	// Watch sets the whether changes should be watched
+	// Watch sets whether changes should be watched
 	Watch bool
-	// Rater is the rater to pass to the poll write
+	// Rater is the rater to pass to the poll watcher
 	Rater kwpoll.Rater
 	// Debug sets the debug mode
 	Debug bool
