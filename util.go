@@ -39,7 +39,7 @@ func (c *S) Exists(k string) bool {
 }
 
 // Get will return the value in config with given key k
-// If not value is found, Get it returns nil
+// If no value is found, Get returns nil
 func Get(k string) interface{} {
 	return instance().Get(k)
 }

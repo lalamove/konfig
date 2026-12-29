@@ -398,8 +398,8 @@ Note that you can compose your config sources. For example, have your credential
 **It is important to understand how Konfig unmarshals your config values into your struct.**
 When a Loader calls *konfig.Set()*, if the konfig store has a value bound to it, it will try to unmarshal the key to the bound value.
 - First, it will look for field tags in the struct, if a tag matches exactly the key, it will unmarshal the key to the struct field.
-- Then, it will do a EqualFold on the field name and the key, if they match, it will unmarshal the key to the struct field.
-- Then, if the key has a dot, it will check if the tag or the field name (to lowercase) is a prefix of the key, if yes, it will check if the type of the field is a struct of pointer, if yes, it will check the struct using what's after the prefix as the key.
+- Then, it will do an EqualFold on the field name and the key, if they match, it will unmarshal the key to the struct field.
+- Then, if the key has a dot, it will check if the tag or the field name (to lowercase) is a prefix of the key, if yes, it will check if the type of the field is a struct or pointer, if yes, it will check the struct using what's after the prefix as the key.
 
 
 # Read from config
@@ -517,7 +517,7 @@ if err := konfig.LoadWatch(); err != nil {
 ```
 
 # Getter
-To easily build services which can use dynamically loaded configs you can create getters for specific keys. A getter implements `ngetter.GetterTyped` from [nui](github.com/lalamove/nui) package. It is useful when building apps in larger distributed environments.
+To easily build services which can use dynamically loaded configs you can create getters for specific keys. A getter implements `ngetter.GetterTyped` from [nui](https://github.com/lalamove/nui) package. It is useful when building apps in larger distributed environments.
 
 Example with a config value set for the debug key:
 ```go
@@ -558,7 +558,7 @@ konfig.Init(&konfig.Config{
 ```
 
 # Benchmark
-Benchmarks are run on `viper`, `go-config` and `konfig`. Benchmark are done on reading ops and show that Konfig is 0 allocs on read and at leat 3x faster than Viper:
+Benchmarks are run on `viper`, `go-config` and `konfig`. Benchmarks are done on reading ops and show that Konfig is 0 allocs on read and at least 3x faster than Viper:
 ```
 cd benchmarks && go test -bench . && cd ../
 goos: linux

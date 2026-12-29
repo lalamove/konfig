@@ -19,11 +19,11 @@ const (
 	defaultName = "env"
 )
 
-// Config is the config a an EnvLoader
+// Config is the config for an EnvLoader
 type Config struct {
 	// Name is the name of the loader
 	Name string
-	// StopOnFailure tells whether a failure to load configs should closed the config and all registered closers
+	// StopOnFailure tells whether a failure to load configs should close the config and all registered closers
 	StopOnFailure bool
 	// Regexp will load the environment variable if it matches the given regexp
 	Regexp string
@@ -35,7 +35,7 @@ type Config struct {
 	Replacer nstrings.Replacer
 	// MaxRetry is the maximum number of time the load method can be retried when it fails
 	MaxRetry int
-	// RetryDelay is the time betweel each retry
+	// RetryDelay is the time between each retry
 	RetryDelay time.Duration
 	// SliceSeparator contains separator for values like `item1,item2,item3`.
 	// Such values will be loaded as string slice if separator is not empty.
@@ -89,7 +89,7 @@ func (l *Loader) Load(s konfig.Values) error {
 	}
 	for _, v := range os.Environ() {
 		var spl = strings.SplitN(v, sepEnvVar, 2)
-		// if has regex and key does not macth regexp we continue
+		// if has regex and key does not match regexp we continue
 		if l.r != nil && !l.r.MatchString(spl[0]) {
 			continue
 		}

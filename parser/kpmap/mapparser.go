@@ -33,7 +33,7 @@ func traverseMap(m map[string]interface{}, s konfig.Values, p string) {
 	}
 }
 
-// PopFlatten populates a konfig.Store by flatteing a map[string]interface{}
+// PopFlatten populates a konfig.Store by flattening a map[string]interface{}
 func PopFlatten(m map[string]interface{}, s konfig.Values) {
 	traverseMap(m, s, "")
 }

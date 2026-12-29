@@ -71,7 +71,7 @@ type Store interface {
 	SetLogger(l nlogger.Structured)
 	// RegisterLoader registers a Loader in the store and adds the given loader hooks.
 	RegisterLoader(l Loader, loaderHooks ...func(Store) error) *ConfigLoader
-	// RegisterLoaderWatcher reigsters a LoaderWatcher in the store and adds the given loader hooks.
+	// RegisterLoaderWatcher registers a LoaderWatcher in the store and adds the given loader hooks.
 	RegisterLoaderWatcher(lw LoaderWatcher, loaderHooks ...func(Store) error) *ConfigLoader
 	// RegisterCloser registers an io.Closer in the store. A closer closes when konfig fails to load configs.
 	RegisterCloser(closer io.Closer) Store
@@ -85,7 +85,7 @@ type Store interface {
 	// RunHooks runs all hooks and child groups hooks
 	RunHooks() error
 
-	// Load loads all loaders registered in the store. If it faisl it returns a non nil error
+	// Load loads all loaders registered in the store. If it fails it returns a non nil error
 	Load() error
 	// Watch starts all watchers registered in the store. If it fails it returns a non nil error.
 	Watch() error
@@ -100,7 +100,7 @@ type Store interface {
 	// Getter returns a GetterTyped for the given key k
 	Getter(k string) ngetter.GetterTyped
 
-	// Get gets the value with the key k fron the store. If the key is not set, Get returns nil. To check whether a value is really set, use Exists.
+	// Get gets the value with the key k from the store. If the key is not set, Get returns nil. To check whether a value is really set, use Exists.
 	Get(k string) interface{}
 	// MustGet tries to get the value with the key k from the store. If the key k does not exist in the store, MustGet panics.
 	MustGet(k string) interface{}
@@ -108,7 +108,7 @@ type Store interface {
 	Set(k string, v interface{})
 	// Exists checks whether the key k is set in the store.
 	Exists(k string) bool
-	// MustString tries to get the value with the key k from the store and casts it to a string. If the key k does not exist in the store, MustGet panics.
+	// MustString tries to get the value with the key k from the store and casts it to a string. If the key k does not exist in the store, MustString panics.
 	MustString(k string) string
 
 	// String tries to get the value with the key k from the store and casts it to a string. If the key k does not exist it returns the Zero value.
@@ -163,7 +163,7 @@ type Store interface {
 	// Bind binds a value (either a map[string]interface{} or a struct) to the config store. When config values are set on the config store, they are also set on the bound value.
 	Bind(interface{})
 
-	// BindStructStrict strictly binds a struct to the config store and add's the struct's exposed fields as strict keys.
+	// BindStructStrict strictly binds a struct to the config store and adds the struct's exposed fields as strict keys.
 	BindStructStrict(interface{})
 
 	// Value returns the value bound to the config store.
@@ -352,7 +352,7 @@ func (c *S) RunHooks() error {
 		}
 	}
 
-	// run hooks on chil groups
+	// run hooks on child groups
 	if c.groups != nil {
 		for _, gr := range c.groups {
 			if err := gr.RunHooks(); err != nil {

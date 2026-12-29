@@ -5,7 +5,7 @@ Loads configs from Etcd into konfig.Store
 
 Basic usage loading keys and using result as string with watcher
 ```go
-etcdLoader := kletcd.New(&kletc.Config{
+etcdLoader := kletcd.New(&kletcd.Config{
 	Client: etcdClient, // from go.etcd.io/etcd/clientv3 package
 	Keys: []Key{
 		{
@@ -18,7 +18,7 @@ etcdLoader := kletcd.New(&kletc.Config{
 
 Loading keys and JSON parser
 ```go
-etcdLoader := kletcd.New(&kletc.Config{
+etcdLoader := kletcd.New(&kletcd.Config{
 	Client: etcdClient, // from go.etcd.io/etcd/clientv3 package
 	Keys: []Key{
 		{

@@ -50,7 +50,7 @@ type Config struct {
 	Diff bool
 	// Loader is a loader to fetch data to check diff
 	Loader konfig.Loader
-	// InitValue is the initial value to compare with whe Diff is true
+	// InitValue is the initial value to compare with when Diff is true
 	InitValue konfig.Values
 }
 
@@ -63,7 +63,7 @@ type PollWatcher struct {
 	done      chan struct{}
 }
 
-// New creates a new PollWatcher fromt the given config
+// New creates a new PollWatcher from the given config
 func New(cfg *Config) *PollWatcher {
 	if cfg.Diff && cfg.Loader == nil {
 		panic(ErrNoLoader)

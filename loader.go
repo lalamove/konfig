@@ -12,7 +12,7 @@ import (
 // ErrNoLoaders is the error returned when no loaders are set in the config and Load is called
 var ErrNoLoaders = errors.New("No loaders in config")
 
-// Loader is the interface a config loader must implement to be used withint the package
+// Loader is the interface a config loader must implement to be used within the package
 type Loader interface {
 	// StopOnFailure tells whether a loader failure should lead to closing config and the registered closers.
 	StopOnFailure() bool
@@ -68,7 +68,7 @@ func (c *S) Load() error {
 		// we load the loader once, then we start the reload worker with the watcher
 		if err := c.loaderLoadRetry(l, 0); err != nil {
 
-			// if loader says we should stop in failure, stop the world
+			// if loader says we should stop on failure, stop the world
 			// else just return the error
 			if l.StopOnFailure() {
 				c.stop()
@@ -174,7 +174,7 @@ func (c *S) loaderLoadRetry(wl *loaderWatcher, retry int) error {
 
 func (c *S) watchLoader(wl *loaderWatcher, panics int) {
 	// if a panic occurs we log it
-	// then, if the current loader requires a to stop on failure, we stop everything,
+	// then, if the current loader requires a stop on failure, we stop everything,
 	// else, we restart the watcher.
 	defer func() {
 		if r := recover(); r != nil {
